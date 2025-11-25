@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧家庭電器儀表板</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="topbar">
+            <div class="title">智慧家庭電器儀表板</div>
+            <div class="subtitle">深色主題 · 模擬資料 · Highcharts 顯示</div>
+        </header>
+
+        <main class="dashboard">
+            <section class="card appliances">
+                <h2>家電狀態</h2>
+                <div id="appliance-list" class="appliance-list">
+                    <!-- JS will render appliance items here -->
+                </div>
+                <div class="small-note">點擊按鈕可模擬開/關，圖表會同步更新</div>
+            </section>
+
+            <section class="card energy-chart">
+                <div class="card-header">
+                    <h2>用電趨勢</h2>
+                    <div class="toggle-group">
+                        <button id="btn-week" class="toggle active">本週</button>
+                        <button id="btn-month" class="toggle">本月</button>
+                    </div>
+                </div>
+                <div id="energy-container" style="height:320px;"></div>
+                <div class="summary-row">
+                    <div>本週用電: <span id="weekly-usage">0</span> kWh</div>
+                    <div>本月用電: <span id="monthly-usage">0</span> kWh</div>
+                </div>
+            </section>
+
+            <section class="card right-column">
+                <h2>即時分析</h2>
+                <div class="stat">
+                    <div class="stat-label">一天中最高用電時段</div>
+                    <div id="peak-time" class="stat-value">-</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">目前耗電量最高的家電</div>
+                    <div id="highest-appliance" class="stat-value">-</div>
+                </div>
+                <div class="card subcard">
+                    <h3>家電耗電比例</h3>
+                    <div id="appliance-pie" style="height:260px;"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Highcharts -->
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

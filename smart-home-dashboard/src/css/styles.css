@@ -1,0 +1,78 @@
+:root{
+    --bg:#0f1115;
+    --card:#151719;
+    --muted:#9aa1a8;
+    --accent:#5b8cff;
+    --accent-2:#7b61ff;
+    --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(180deg,var(--bg) 0%, #0b0c0e 100%);
+    color:#e6eef8;
+}
+
+.container{
+    max-width:1920px;
+    margin:0 auto;
+    padding:28px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 22px;
+    background:var(--card);
+    border-radius:10px;
+    margin-bottom:18px;
+    box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+}
+.topbar .title{font-size:22px;font-weight:600}
+.topbar .subtitle{color:var(--muted);font-size:13px}
+
+.dashboard{
+    display:grid;
+    grid-template-columns: 1fr 1.6fr 0.9fr;
+    gap:20px;
+}
+
+.card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    padding:18px;
+    border-radius:10px;
+}
+
+.card h2{margin:0 0 10px;font-size:16px}
+
+.appliance-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.appliance-item{
+    display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:8px;background:var(--glass);
+}
+.appliance-item .name{font-weight:600}
+.appliance-item .status{color:var(--muted);font-size:13px}
+.appliance-item button{background:none;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--accent);cursor:pointer}
+.appliance-item button.off{color:#ff6b6b;border-color:rgba(255,107,107,0.12)}
+
+.small-note{margin-top:10px;color:var(--muted);font-size:13px}
+
+.card-header{display:flex;justify-content:space-between;align-items:center}
+.toggle-group{display:flex;gap:8px}
+.toggle{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+.toggle.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:none}
+
+.summary-row{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted);font-size:14px}
+
+.right-column .stat{margin-bottom:18px}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-value{font-size:20px;font-weight:700;margin-top:6px}
+
+.subcard{margin-top:12px;padding:12px}
+
+@media (max-width:1100px){
+    .dashboard{grid-template-columns:1fr;}
+}
